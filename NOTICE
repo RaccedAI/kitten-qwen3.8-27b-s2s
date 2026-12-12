@@ -1,0 +1,143 @@
+kitten-qwen3.8-27b-s2s
+Copyright 2026 RaccedAI
+
+The code, model card and audio samples in this repository are licensed under the Apache License,
+Version 2.0 (see LICENSE). The samples were synthesized with KittenTTS 2 (1.7B); the noisy sample adds
+synthetic background.
+
+This repository also redistributes the following third-party models. Their files are unmodified.
+
+1. models/kitten-asr-small-enhanced/
+   Kitten ASR Small Enhanced, by KittenML (Stellon Labs).
+   Source: https://huggingface.co/KittenML/kitten-asr-small-enhanced
+   Revision: 28484d0fa5eb10320cdfd08280ecef04fe116367
+   License: Apache License 2.0
+   Included: the full-precision weights, tokenizer and configuration files. Not included: the int8 and
+   int4 builds and the upstream model card.
+   The model's architecture is that of Qwen3-ASR by the Qwen team, Alibaba Group (Apache License 2.0).
+
+2. models/kitten-tts-2/
+   KittenTTS 2 (1.7B), by KittenML (Stellon Labs).
+   Source: https://huggingface.co/KittenML/kitten-tts-2
+   Revision: c93cb7c271baa51d9ae8204d5277988906f235a2
+   License: Stellon Labs Community License. A copy of the agreement is at models/kitten-tts-2/LICENSE.md.
+   This Stellon Labs Model is licensed under the Stellon Labs Community License, Copyright © Stellon Labs Inc. All Rights Reserved
+   The weights are unmodified. Powered by KittenML.
+   This agreement is not an open-source license. In plain words: it is free for research, for non-commercial
+   use, and for commercial use by people or organizations with less than US $1,000,000 in annual revenue and
+   less than US $1,000,000 in total funding; commercial users must register with Stellon Labs, and the
+   license ends if either limit is passed. It also forbids using the model or its output to train or distil
+   another model (fine-tuning excepted). Read the agreement before relying on this summary.
+   Included: the packed language-model weights (lm/model-ternary.safetensors), the tokenizer and
+   configuration files, the 115 voices, and the speaker-embedding model (speaker/; MIT License, Copyright (c)
+   2022 CNRS, license text at models/kitten-tts-2/speaker/LICENSE).
+   Not included: the other weight formats, the llama.cpp bundle and the student decoder.
+
+3. models/chatterbox-turbo/s3gen_meanflow.safetensors
+   S3Gen decoder, from Chatterbox Turbo by Resemble AI (the decoder KittenTTS 2 renders its speech with).
+   Source: https://huggingface.co/ResembleAI/chatterbox-turbo
+   Revision: 749d1c1a46eb10492095d68fbcf55691ccf137cd
+   SHA-256: d65cb687a2ed581ee6cc297e919ffefa63386944f42364ae13b78a594945514f
+   License: MIT License, reproduced here as it requires:
+
+   MIT License
+
+   Copyright (c) 2025 Resemble AI
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in all
+   copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.
+
+4. models/kitten-tts-2-nano/
+   KittenTTS 2 nano, by KittenML (Stellon Labs).
+   Source: https://huggingface.co/KittenML/kitten-tts-2-nano
+   Revision: 0843ae614780b04e4260c91b601e374c4b81250d
+   License: Apache License 2.0 (per its model card: "the models, voice packs and the bundled G2P files")
+   Included: the English model (int8 ONNX), the English voice pack, the vocabulary, the configuration and
+   the g2p/ folder. Not included: the other languages and the other weight formats.
+
+5. models/Qwen3.8-27B-Q3_K_M.gguf
+   Qwen3.8-27B, by the Qwen team, Alibaba Cloud (https://huggingface.co/Qwen/Qwen3.8-27B),
+   quantized to GGUF (Q3_K_M) with llama.cpp by bartowski.
+   Source: https://huggingface.co/bartowski/Qwen3.8-27B-GGUF
+   Revision: 87410e7b9a5c21e6ca70c0c9cc5237de909fe621
+   SHA-256: 14865aaef0b6c26a013538782d366443c7298b11d5df9f0fb829d34d1963f869
+   License: Apache License 2.0
+   Not included: the vision projector (mmproj), so the bundled file is text-only.
+
+6. models/voice-isolator/
+   Inworld Voice Isolator v1, by Inworld AI.
+   Source: https://huggingface.co/inworld/voice-isolator
+   Revision: 9b0285b3fe8403aa8e2f1dbb2165a80a4294c970
+   License: Apache License 2.0
+   Included: the offline checkpoint (denoiser.safetensors), LICENSE and NOTICE. The upstream NOTICE reads:
+
+   Inworld Voice Isolator
+   Copyright 2026 Inworld AI
+
+   The model weights were trained on Inworld's first-party data, including data
+   purchased from vendors under private terms, and on these third-party datasets:
+
+   - VocalSet — CC BY 4.0, https://zenodo.org/records/1442513
+   - IndicVoices-R — CC BY 4.0,
+     https://huggingface.co/datasets/ai4bharat/indicvoices_r
+   - VCTK — ODC-By 1.0, https://datashare.ed.ac.uk/handle/10283/2119
+
+   This product optionally downloads and uses, at runtime, third-party models and
+   libraries that remain under their own licenses:
+
+   - Mamba selective-scan kernels (mamba-ssm, causal-conv1d) — Apache-2.0,
+     https://github.com/state-spaces/mamba (optional [fast] extra; without it
+     the same scan runs in plain PyTorch).
+
+   The golden parity fixtures include a modified LibriSpeech recording under
+   CC BY 4.0; see tests/fixtures/README.md. They are not included in the Python
+   package.
+
+7. models/smart-turn-v3.2-cpu.onnx
+   Smart Turn v3.2, by Daily (the Pipecat project).
+   Source: https://huggingface.co/pipecat-ai/smart-turn-v3
+   Revision: f766f81d3cfdf7737ac64aad813d91bbfd56bf93
+   License: BSD 2-Clause License, reproduced here as it requires:
+
+   BSD 2-Clause License
+
+   Copyright (c) 2024–2025, Daily
+
+   Redistribution and use in source and binary forms, with or without
+   modification, are permitted provided that the following conditions are met:
+
+   1. Redistributions of source code must retain the above copyright notice, this
+      list of conditions and the following disclaimer.
+
+   2. Redistributions in binary form must reproduce the above copyright notice,
+      this list of conditions and the following disclaimer in the documentation
+      and/or other materials provided with the distribution.
+
+   THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+   AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+   IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+   DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+   FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+   DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+   SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+   CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+   OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+   OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+This is an unofficial community project. It is not affiliated with or endorsed by KittenML, Stellon Labs,
+Alibaba, the Qwen team, bartowski, Daily, Inworld or Resemble AI. Their names are used only to identify the models.
