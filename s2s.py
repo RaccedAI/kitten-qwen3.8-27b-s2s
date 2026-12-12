@@ -74,7 +74,7 @@ GUARD_S = 0.3                # ...and never while the reply is only just startin
 TAIL_S = 0.3                 # the room still echoes the reply for this long after it ends
 
 
-def llm_tokens(messages, max_tokens=200):
+def llm_tokens(messages, max_tokens=1000):
     # Qwen's sampling for replies without thinking. No presence penalty: it would punish the tags and full stops
     # this pipeline relies on.
     body = {"model": MODEL, "messages": messages, "stream": True, "temperature": 0.7, "top_p": 0.8, "top_k": 20,

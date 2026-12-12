@@ -244,7 +244,7 @@ The LLM stage should work with Ollama (`S2S_LLM=http://localhost:11434/v1/chat/c
 
 - **English only.** The ASR is told to expect English and the replies are written in English.
 - **Emotion is steered, not guaranteed.** See Emotion and prosody. The recognizer's marks also become unreliable when the background is louder than the voice.
-- **A 27B at Q3 still gets facts wrong sometimes.** It also occasionally answers with a bare `<giggle>`, and its replies are capped at 200 tokens.
+- **A 27B at Q3 still gets facts wrong sometimes.** It also occasionally answers with a bare `<giggle>`, and its replies are capped at 1,000 tokens.
 - **The isolator has limits.** It does not remove a second talker at a similar level, it did not change the transcript with milder background, and on a 24 GB card it can run out of memory next to the expressive voice, in which case it is switched off for the session.
 - **Context compression is lossy** and takes about 19s of idle LLM time on the M1 Pro.
 - **Memory is tight.** 32 GB is the floor on a Mac.
