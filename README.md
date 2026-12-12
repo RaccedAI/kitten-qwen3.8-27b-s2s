@@ -2,7 +2,7 @@
 
 license: other
 license_name: mixed-apache-2.0-and-stellon-labs-community
-license_link: NOTICE
+license_link: https://huggingface.co/RaccedAI/kitten-qwen3.8-27b-s2s/blob/main/NOTICE
 language:
 
 - en
