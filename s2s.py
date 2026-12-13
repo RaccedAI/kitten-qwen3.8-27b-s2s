@@ -37,10 +37,15 @@ SYSTEM = ("You are a voice assistant in a spoken conversation. You hear the user
           "[stern] [angry]. Where a person would, you may add <laugh>, <sigh>, <gasp>, <giggle> or <um>, "
           "and (((word))) to stress one word. Use them sparingly. Answer in two or three short spoken sentences, "
           "each under about fifteen words. No lists, no markdown, no emoji.")
-# A user message, so it outranks the system prompt's style rules for this one answer.
-SUMMARIZE = ("Pause the conversation. For your own memory, write notes on everything above in under 80 words: what "
-             "the user told you about themselves, what they asked for, what was decided, their mood, and anything "
-             "left open. Plain sentences only: no tags, no greeting, and do not address the user.")
+# A user message, so it outranks the system prompt's style rules for this one answer. The notes have to begin with
+# "The user" (compact() checks): asked more loosely, the LLM wrote "Marguerite lives in Lisbon" in one summary and
+# "User lives in Lisbon" in the next, which lost the name in 12 of 48 of bench_context.py's conversations.
+SUMMARIZE = ("Pause the conversation. For your own memory, write notes on everything above in under 80 words, "
+             "beginning with the words \"The user\". Start from the summary in your instructions, if there is one, and "
+             "keep every fact it holds about the user: their name and what they told you about themselves come first "
+             "and are never dropped; old small talk may be. Then what they asked for, what was decided, their mood, "
+             "and anything left open. Write the notes themselves, as plain sentences: no tags, no greeting, and do not "
+             "address the user.")
 KEEP = 4            # newest messages kept word for word when the rest is summarized
 CTX_TOKENS = 2000   # above this the conversation is summarized when nobody is talking
 CTX_MAX = 5000      # above this a new turn waits for the summary; keep well under run.sh's -c 8192
@@ -468,9 +473,10 @@ class S2S:
     def compact(self, stop=lambda: False):
         """Fold everything before tail() into a summary kept in the system message.
 
-        Returns False (and changes nothing) if it is not needed or `stop` cut it short. The summary request is the
-        whole conversation plus one question, so the server only reads the question, and an abandoned attempt costs
-        the next turn nothing. The summary rolls: the previous one is part of what gets summarized.
+        Returns False (and changes nothing) if it is not needed, `stop` cut it short, or the LLM's reply was not the
+        notes it was asked for. The summary request is the whole conversation plus one question, so the server only
+        reads the question, and an abandoned attempt costs the next turn nothing. The summary rolls: the previous one
+        is part of what gets summarized.
         """
         i = self.tail()
         if i == 1 or size(self.history) <= CTX_TOKENS:
@@ -481,7 +487,7 @@ class S2S:
                 return False
             toks.append(tok)
         summary = clean("".join(toks), big=False)
-        if not summary:
+        if not summary.startswith("The user"):  # a chat reply, or nothing: keep the history, try again after a turn
             return False
         was = size(self.history)
         self.history[:i] = [{"role": "system", "content": f"{SYSTEM}\n\nSummary of the conversation so far: {summary}"}]

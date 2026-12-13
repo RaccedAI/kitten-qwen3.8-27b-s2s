@@ -242,6 +242,10 @@ assert b.history[1:] == old[-4:] and b.history[1]["role"] == "user", b.history
 b.history += old[1:4]                                                         # ends with a user message: the kept part
 assert b.compact() and b.history[1:] == old[1:4], b.history                   # [a, u, a, u] kept from u on
 assert asked[-3][0]["content"].count("Summary") == 1 == b.history[0]["content"].count("Summary")  # rolled, not stacked
+s2s.llm_tokens = lambda messages, max_tokens=200: iter(["Understood. ", "Pausing now."])
+b.history = list(old)
+assert not b.compact() and b.history == old                                   # a chat reply is not notes: untouched
+s2s.llm_tokens = llm
 b.history, s2s.CTX_MAX = list(old), 10
 list(b.reply("hello"))                                                        # too long and never compacted: one cut
 assert b.history[:-2] == [old[0]] + old[-4:] and b.history[-2]["content"] == "hello", b.history
