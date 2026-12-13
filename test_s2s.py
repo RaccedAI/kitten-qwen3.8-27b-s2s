@@ -97,7 +97,9 @@ for s, big, nano in [
          "We actually won the whole thing."),                                     # "(, actually,)"
         ("*Wow*, **bold** `code` # head", "Wow, bold code head", "Wow, bold code head"),  # "Asterisk Wow..."
         ("(((really", "really", "really"), ("great))) news, <foo> ok", "great news, ok", "great news, ok"),  # cut
-        ("Hello [laugh] .", "Hello.", "Hello."), ("Oh, <sigh> fine.", "Oh, <sigh> fine.", "Oh, fine.")]:
+        ("Hello [laugh] .", "Hello.", "Hello."), ("Oh, <sigh> fine.", "Oh, <sigh> fine.", "Oh, fine."),
+        ("<gasp>Congratulations!", "<gasp> Congratulations!", "Congratulations!"),  # glued: "Sagangongra Grazian"
+        ("Great<laugh>, see you.", "Great <laugh>, see you.", "Great, see you.")]:      # "Great, slap."
     assert clean(s, True) == big and clean(s, False) == nano, (s, clean(s, True), clean(s, False))
 
 # --- Player: held until commit, cut by flush, stale audio dropped ----------------------------------------------------

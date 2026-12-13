@@ -36,9 +36,15 @@ A local voice assistant: you talk (or type), it answers out loud. It hears how y
 
 All three clips are synthetic. The question is KittenTTS 2's voice Bruno with an `[excited]` tag. The reply is the pipeline's own answer, spoken in the default voice, Claire. The third clip is the question again with synthetic chords, noise and a second synthetic voice added, louder than the voice (see Voice isolation).
 
+<audio controls><source src="https://huggingface.co/RaccedAI/kitten-qwen3.8-27b-s2s/resolve/main/samples/question.wav" type="audio/wav"></audio>
+
 > I just got the job I wanted. How should I celebrate tonight?
 
+<audio controls><source src="https://huggingface.co/RaccedAI/kitten-qwen3.8-27b-s2s/resolve/main/samples/reply.wav" type="audio/wav"></audio>
+
 > That is fantastic news! Treat yourself to your favorite meal tonight. You have absolutely earned it.
+
+<audio controls><source src="https://huggingface.co/RaccedAI/kitten-qwen3.8-27b-s2s/resolve/main/samples/question_noisy.wav" type="audio/wav"></audio>
 
 > The same question under background that is louder than the voice.
 

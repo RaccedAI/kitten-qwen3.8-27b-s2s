@@ -28,7 +28,9 @@ TTS_PORT=8095
 LLAMA=${LLAMA_SERVER:-llama-server}
 
 if [ ! -x .venv/bin/python ]; then
-  uv venv -p 3.12 .venv
+  # uv's own Python, not the system's: torch and vLLM compile GPU kernels against Python.h, which a system Python
+  # can lack (Ubuntu's without python3.12-dev: "fatal error: Python.h: No such file or directory", and no vLLM voice).
+  uv venv -p 3.12 --managed-python .venv
   uv pip install -p .venv/bin/python -r requirements.txt
 fi
 # Every model is in models/, so nothing is fetched at run time (set it to 0 to use a Hub repo id in S2S_ASR/S2S_TTS).
@@ -61,7 +63,7 @@ vllm_gpu() {  # Linux, and the first NVIDIA GPU is one vLLM's standard build run
 voice() {  # set up (first run only) and start the expressive voice on vLLM; fails if either does not work
   if [ ! -x .venv-vllm/bin/python ]; then
     # The same kittenml as requirements.txt, with its vLLM extra, and the spaCy model its text front end needs.
-    { uv venv -p 3.12 .venv-vllm && uv pip install -p .venv-vllm/bin/python "kittenml[vllm]==0.9.9" \
+    { uv venv -p 3.12 --managed-python .venv-vllm && uv pip install -p .venv-vllm/bin/python "kittenml[vllm]==0.9.9" \
       "$(grep '^en_core_web_sm' requirements.txt)"; } || { rm -rf .venv-vllm; return 1; }
   fi
   echo "starting the voice on vLLM (about a minute; the very first start compiles kernels for a few more)..."

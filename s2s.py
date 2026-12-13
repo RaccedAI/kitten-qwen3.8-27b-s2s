@@ -106,7 +106,8 @@ def clean(s, big):
     Anything else in brackets would be read aloud ("[happy]" -> "Happy,", "((actually))" -> "(, actually,)").
     """
     s = re.sub(r"\[[^\[\]]*\]|[*_`#]", " ", s)  # every [tag] (reply() puts the mood back in front) and markdown
-    s = re.sub(r"<(/?\w+)>", lambda m: m[0].lower() if big and m[1].lower() in EVENTS else " ", s)
+    # A kept event gets a space on both sides: glued to a word ("<gasp>Congratulations!") it garbles the voice.
+    s = re.sub(r"<(/?\w+)>", lambda m: f" {m[0].lower()} " if big and m[1].lower() in EVENTS else " ", s)
     s = re.sub(r"\({2,}([^()]{1,80})\){2,}", "\ue000\\1\ue001" if big else r"\1", s)  # ((x)) or (((x))): emphasis
     # A span the comma split cut in half leaves strays; then the private-use sentinels become the voice's emphasis.
     s = re.sub(r"[()]", " ", s).replace("\ue000", "(((").replace("\ue001", ")))")
